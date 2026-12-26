@@ -87,7 +87,7 @@ function end_room(&$room) {
     foreach (ranked($room['players']) as $p) {
         if ($p['total'] < 1) continue;
         $match['players'][] = array('name' => $p['name'], 'rank' => $p['rank'], 'correct' => $p['correct'],
-            'total' => $p['total'], 'finish' => $p['finish']);
+            'total' => $p['total'], 'finish' => $p['finish'], 'score' => $p['score']);
     }
     if (!$match['players']) return;
     with_file(DATA_DIR . '/results.php', true, function (&$all) use ($match) {
